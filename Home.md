@@ -17,3 +17,7 @@ And that can also be rewritten as
 ```
     byte $hello-world = "Hello, World!"
 ```
+Surround the memory location in square brackets to get the value at that location instead.
+```
+    mov %rbx, [$my-value]        ; This may be re-written as %rbx = [$my-value]
+```
