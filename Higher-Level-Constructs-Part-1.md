@@ -15,7 +15,6 @@ This can be used to conditionally execute a block of code. Some of the ways 'if'
         mov %rax, 5
     .endif
 ```
-
 ### Execute code based on register
 ```
     ; Execute code if value in register is non-zero
@@ -60,3 +59,11 @@ This is the opposite of if.
     end
 ```
 'unless' does the opposite of 'if'. Where 'if' executes some code if a flag is set, unless would execute if the flag is clear.  Also, where if executes where a value is non-zero, 'unless would do it where the value is zero
+
+## Negation '!'
+The assembler also provides the negation '!' which reverses the behaviours of 'if' and 'unless'. So to use 'if' to execute code if a flag is cleared use the following
+```
+    if !carry
+        ; do some stuff
+    end
+```
