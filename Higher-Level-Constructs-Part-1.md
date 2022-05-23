@@ -46,3 +46,17 @@ This can be used to conditionally execute a block of code. Some of the ways 'if'
         dec %rcx
     end
 ```
+## unless
+This is the opposite of if.
+```
+    ; Execute code if zero flag, for example, is clear
+    unless zero
+        jmp .zero_flag_clear
+    end
+
+    ; Execute code if value in register is zero
+    unless %rbp
+        call .invalid
+    end
+```
+'unless' does the opposite of 'if'. Where 'if' executes some code if a flag is set, unless would execute if the flag is clear.  Also, where if executes where a value is non-zero, 'unless would do it where the value is zero
