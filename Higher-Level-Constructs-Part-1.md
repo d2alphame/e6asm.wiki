@@ -1,6 +1,6 @@
 # Higher Level Constructs Part 1
 E6asm has higher level assembler constructs.
-## 'if'
+# 'if'
 This can be used to conditionally execute a block of code. Some of the ways 'if' can be used are
 ```
     if #carry
