@@ -23,4 +23,26 @@ This can be used to conditionally execute a block of code. Some of the ways 'if'
         add %rsp, 4
         call .random_label
     end
+
+    ; That should assemble into something that looks like this
+    cmp %rax, 0
+    jnz .endif
+        add %rsp, 4
+        call .random_label
+    .endif
+```
+
+### Execute code based on memory value
+```
+    ; Execute code based on value in memory address. Execute code if
+    ; Value at memory address is non-zero
+    if $some_val
+        dec %rcx
+    end
+
+    ; Assembles into something similar to
+    cmp byte [$some_val], 0
+    jnz .endif
+        dec %rcx
+    end
 ```
