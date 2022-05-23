@@ -1,9 +1,11 @@
 # Higher Level Constructs Part 1
 E6asm has higher level assembler constructs.
-# 'if'
+## if
 This can be used to conditionally execute a block of code. Some of the ways 'if' can be used are
+### Execute code based on flag
 ```
-    if #carry
+    ; Execute code if carry flag is set
+    if carry
         mov %rax, 5
     end
 
@@ -12,4 +14,13 @@ This can be used to conditionally execute a block of code. Some of the ways 'if'
     jnc .endif
         mov %rax, 5
     .endif
+```
+
+### Execute code based on register
+```
+    ; Execute code if value in register is non-zero
+    if %rax
+        add %rsp, 4
+        call .random_label
+    end
 ```
